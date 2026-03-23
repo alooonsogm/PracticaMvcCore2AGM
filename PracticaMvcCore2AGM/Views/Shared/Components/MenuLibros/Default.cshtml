@@ -1,0 +1,14 @@
+﻿@model List<string>
+
+
+<div class="dropdown">
+    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Géneros
+    </button>
+    <ul class="dropdown-menu dropdown-menu-dark">
+        @foreach (string genero in Model)
+        {
+            <li><a class="dropdown-item" asp-controller="Libros" asp-action="LibrosPorGenero" asp-route-genero="@genero">@genero</a></li>
+        }
+    </ul>
+</div>

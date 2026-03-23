@@ -1,0 +1,28 @@
+﻿@model List<Libros>
+
+<h1 style="color:green">Mi carrito</h1>
+
+@if (Model == null)
+{
+    <h2 style="color:orange">
+        No hay Libros añadidos al carrito.
+    </h2>
+}
+else
+{
+    <a class="btn btn-info" asp-controller="Libros" asp-action="HacerPedido">Finalizar Compra</a>
+    @foreach (Libros libro in Model)
+    {
+        <div class="card" style="width: 18rem;">
+            <img src="~/images/@libro.Portada" class="card-img-top" alt="foto libro">
+            <div class="card-body">
+                <h5 class="card-title">@libro.Titulo</h5>
+                <a class="btn btn-info" asp-controller="Libros" asp-action="LibrosCarrito" asp-route-idEliminar="@libro.IdLibro">Quitar del carrito</a>
+            </div>
+        </div>
+    }
+}
+
+<h2 style="color:green">
+    @ViewData["COMPRA"]
+</h2>

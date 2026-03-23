@@ -1,0 +1,9 @@
+﻿<h1>Mi Perfil</h1>
+
+<ul class="list-group">
+    <li class="list-group-item">Username: @Context.User.Identity.Name</li>
+    <li class="list-group-item">Nombre: @Context.User.Identity.Name</li>
+    <li class="list-group-item">Apellidos: @Context.User.FindFirst("Apellidos").Value</li>
+    <li class="list-group-item">Email: @Context.User.FindFirst("Email").Value</li>
+</ul>
+<img src="~/images/@Context.User.FindFirst("Foto").Value" alt="foto" width="200px" height="150px" />

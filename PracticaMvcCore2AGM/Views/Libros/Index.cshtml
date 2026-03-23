@@ -1,0 +1,41 @@
+﻿@model List<Libros>
+
+<style>
+    /* 1. Hacemos que el contenedor principal ocupe todo el ancho (100%) SOLO cuando detecta tu H1 específico */
+    .container:has(h1[style="color:mediumpurple"]) {
+        max-width: 100% !important;
+        padding: 0 3rem; /* Añade un pequeño margen a los lados para que no pegue en el borde */
+    }
+
+    /* 2. Convertimos el <main> de esta vista en una cuadrícula (Grid) responsiva */
+    main:has(h1[style="color:mediumpurple"]) {
+        display: grid;
+        /* Esto crea columnas automáticas que se adaptan al ancho disponible */
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 2rem;
+        justify-items: center; /* Centra las tarjetas en su columna */
+    }
+
+    /* 3. Forzamos al H1 a que no se comporte como una tarjeta y ocupe toda la fila superior */
+    h1[style="color:mediumpurple"] {
+        grid-column: 1 / -1; /* Le dice al título que abarque desde la primera hasta la última columna */
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+</style>
+
+<h1 style="color:mediumpurple">Catálogo de Libros</h1>
+
+@if (Model != null)
+{
+    @foreach (Libros libro in Model)
+    {
+        <div class="card" style="width: 18rem;">
+            <img src="~/images/@libro.Portada" class="card-img-top" alt="foto libro">
+            <div class="card-body">
+                <h5 class="card-title">@libro.Titulo</h5>
+                <a class="btn btn-info" asp-controller="Libros" asp-action="Details" asp-route-id="@libro.IdLibro">Detalles</a>
+            </div>
+        </div>
+    }
+}
