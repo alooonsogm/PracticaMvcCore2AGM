@@ -91,7 +91,7 @@ namespace PracticaMvcCore2AGM.Controllers
 
             await this.repo.CreatePedidoAsync(idsLibros, idUsuario);
             HttpContext.Session.Remove("IDSLIBROS");
-            return RedirectToAction("Index", "Libros");
+            return RedirectToAction("PedidosUsuario", "Libros");
         }
 
         [AuthorizeUsuarios]

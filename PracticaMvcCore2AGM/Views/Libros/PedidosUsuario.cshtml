@@ -1,0 +1,36 @@
+﻿@model List<VistaPedidos>
+
+<h1 style="color:mediumpurple">Historial Pedidos</h1>
+
+@if (Model != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Id Usuario</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Titulo</th>
+                <th>Precio</th>
+                <th>Portada</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (VistaPedidos pedido in Model)
+            {
+                <tr>
+                    <td>@pedido.IdVista</td>
+                    <td>@pedido.IdUsuario</td>
+                    <td>@pedido.Nombre</td>
+                    <td>@pedido.Apellidos</td>
+                    <td>@pedido.Titulo</td>
+                    <td>@pedido.Precio</td>
+                    <td><img src="~/images/@pedido.Portada" alt="fotoCubo" width="70px" height="70px" /></td>
+                    <td>@pedido.Fecha</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
